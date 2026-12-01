@@ -42,6 +42,9 @@ if [ "$(yq '.clouds.openstack.auth.project_id' clouds.yaml)" == "null" ]; then
     APP_CRED_ID=$(yq '.clouds.openstack.auth.application_credential_id' clouds.yaml | tr -d '"')
     PROJECT_ID=$(openstack --os-cloud openstack application credential show "${APP_CRED_ID}" -c project_id -f value)
     echo "Injecting project ID: '${PROJECT_ID}' into clouds.yaml..."
+
+    # shellcheck disable=SC2016
+    # needs to be single quotes for yq to work
     yq -yi --arg injected_id "$PROJECT_ID" '.clouds.openstack.auth.project_id = $injected_id' clouds.yaml
 fi
 

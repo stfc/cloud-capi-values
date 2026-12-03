@@ -25,18 +25,14 @@ controlPlane:
 # The Kubernetes version of the cluster
 # This should match the version of kubelet and kubeadm in the image
 # and will be automatically updated by us
-kubernetesVersion: "1.36.4"
+kubernetesVersion: "1.36.7"
 # The name of the image to use for cluster machines
-machineImage: "capi-ubuntu-2204-kube-v1.36.4"
+machineImage: "capi-ubuntu-2204-kube-v1.36.7"
 
 addons:
   # Monitoring sets up kube-prometheus-stack and loki-stack.
   # Monitoring is disabled by default because of cinder issues
   monitoring:
-    enabled: false
-
-  # INGRESS IS DEPRECATED - Do NOT USE
-  ingress:
     enabled: false
 
 # Settings for node-level registry auth if using a private registry
